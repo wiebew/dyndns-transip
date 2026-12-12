@@ -14,7 +14,9 @@ Steps:
 
 ```yaml
 domain: "bla.nl"
-server: "hercules"
+servers:
+  - "home"
+  - "vpn"
 privatekeypath: "full path including filename to private key"
 accountname: "name of transip account"
 timetolive: 300
@@ -31,4 +33,8 @@ go get
 go build
 ```
 
-the result of this will be a binary `dyndns-transip` that you can call from a cronjob. Running this binary will update the ipaddress or TTL automatically when they differ from the desired situation. It will preserve the other fields in the DNS Entry and just add the server A record if it does not exist or update the values if the server A record is there.
+the result of this will be a binary `dyndns-transip` that you can call from a cronjob. Running this binary will update the ipaddress or TTL automatically when they differ from the desired situation. It will preserve the other fields in the DNS Entry and just add the A record for each server if it does not exist, or update the values if it is there. All servers are updated in a single API call.
+
+The old single-server setting (`server: "hercules"`) still works; if both `server` and `servers` are set, they are combined.
+
+Use `./dyndns-transip -dry-run` to see what would change without touching DNS.
