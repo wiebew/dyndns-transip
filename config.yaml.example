@@ -1,5 +1,7 @@
 domain: "bla.nl"
-server: "hercules"
+servers:
+  - "home"
+  - "vpn"
 privatekeypath: "full path including filename to private key"
 accountname: "name of transip account"
 timetolive: 300
